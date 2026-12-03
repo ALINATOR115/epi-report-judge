@@ -43,7 +43,7 @@ def main() -> None:
     args = parser.parse_args()
 
     # Системный прокси не должен перехватывать запросы к локальной Ollama
-    env = {**os.environ, "NO_PROXY": "localhost,127.0.0.1", "no_proxy": "localhost,127.0.0.1"}
+    env = {**os.environ, "NO_PROXY": "localhost,127.0.0.1", "no_proxy": "localhost,127.0.0.1", "PYTHONUTF8": "1"}
     model_tag = args.model.replace(":", "_").replace(".", "p")
     weeks = pd.read_csv(args.weeks)
     df = None
