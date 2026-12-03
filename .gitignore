@@ -1,0 +1,20 @@
+# Данные и сгенерированные артефакты: без разрешения лаборатории не публикуем
+data/*
+!data/README.md
+runs/
+paper_reports/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+runs_build.log
