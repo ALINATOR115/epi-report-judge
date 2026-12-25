@@ -9,6 +9,7 @@ bulletin_base.json (метка clean) и все corrupted/<тип>.json. Отч�
     python scripts/run_judges.py --model gemma3:12b --limit 1    # замер времени на одном отчёте
     python scripts/run_judges.py --model gemma3:12b               # весь набор
     python scripts/run_judges.py --no-llm                         # только детерминированный numeric
+    python scripts/run_judges.py --evaluators numeric factual --shard 0/3   # первый из трёх параллельных процессов
 """
 
 from __future__ import annotations
@@ -43,6 +44,8 @@ def main() -> None:
     parser.add_argument("--no-llm", action="store_true", help="Без LLM: работает только numeric.")
     parser.add_argument("--limit", type=int, default=None, help="Оценить не больше N отчётов (для замера).")
     parser.add_argument("--force", action="store_true", help="Пересчитать уже готовые оценки.")
+    parser.add_argument("--labels", nargs="+", default=None, help="Оценивать только эти метки (clean, unit_error, ...).")
+    parser.add_argument("--shard", default="0/1", help="i/n: взять каждый n-й отчёт, начиная с i — для параллельных процессов.")
     args = parser.parse_args()
 
     llm = None if args.no_llm else make_chat_backend("ollama", model=args.model, base_url=args.base_url, default_timeout=args.timeout_sec)
@@ -50,8 +53,12 @@ def main() -> None:
     if args.evaluators:
         config = config.model_copy(update={"enabled_evaluators": tuple(args.evaluators)})
     tag = "nollm" if args.no_llm else args.model.replace(":", "_").replace("/", "_")
+    if args.evaluators:
+        tag += "_" + "-".join(args.evaluators)  # другой набор судей — другая папка, чтобы оценки не смешивались
+    shard_i, shard_n = map(int, args.shard.split("/"))
 
-    jobs = list(iter_jobs(args.runs, args.generator))
+    jobs = [j for j in iter_jobs(args.runs, args.generator) if args.labels is None or j[3] in args.labels]
+    jobs = jobs[shard_i::shard_n]
     todo = [j for j in jobs if args.force or not (j[0] / f"eval_{tag}" / f"{j[3]}.json").exists()]
     if args.limit is not None:
         todo = todo[: args.limit]
