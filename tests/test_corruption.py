@@ -105,6 +105,13 @@ def test_neutral_format_is_control_and_same_value():
     assert float(result.label.original.replace(",", ".")) == float(result.label.corrupted.replace(",", "."))
 
 
+def test_integer_in_text_is_not_a_fractional_value():
+    bulletin = {"sections": {"forecast_risks": {"point_forecast_text": "Рост на горизонте 3 недель до 14,48."}}}
+    ctx = {"forecast": {"horizons": [{"horizon_weeks": 3, "point_forecast": 2.79}, {"horizon_weeks": 4, "point_forecast": 14.48}]}}
+    result = corrupt(bulletin, ctx, "number_substitution", seed=0)
+    assert result.label.original == "14,48"
+
+
 def test_type_not_applicable_returns_none():
     empty = {"sections": {"model_description": {"description_text": "Текст без чисел."}}}
     assert corrupt(empty, CTX, "wave_comparison_flip") is None

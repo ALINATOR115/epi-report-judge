@@ -29,8 +29,15 @@ def main() -> None:
     args = parser.parse_args()
 
     rows = []
+    skipped = []
     for bulletin_path in sorted(args.runs.glob(f"*/bulletin_*/{args.bulletin_name}")):
         week_dir = bulletin_path.parent.parent
+        run_report = bulletin_path.parent / "pipeline_run.json"
+        if run_report.exists():
+            status = json.loads(run_report.read_text(encoding="utf-8")).get("status")
+            if status == "failed":  # неполный отчёт (раздел не сгенерирован) в набор не берём
+                skipped.append(week_dir.name)
+                continue
         ctx = json.loads((week_dir / "analysis" / "context_relevant.json").read_text(encoding="utf-8"))
         bulletin = load_bulletin(bulletin_path)
         seed = f"{week_dir.name}:{args.seed}"  # свой, но воспроизводимый выбор для каждой недели
@@ -52,6 +59,8 @@ def main() -> None:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     n_reports = len({r["clean_bulletin"] for r in rows})
     print(f"Отчётов: {n_reports}; испорченных копий: {len(rows)} → {args.manifest}")
+    if skipped:
+        print(f"Пропущены недели с упавшей генерацией: {', '.join(skipped)}")
 
 
 if __name__ == "__main__":

@@ -68,6 +68,9 @@ def _matches(token: str, value: float) -> bool:
     """Совпадает ли число в тексте с числом из контекста с учётом округления в тексте."""
 
     shown = float(token.replace(",", "."))
+    if _decimals(token) == 0 and abs(value - round(value)) > 0.01:
+        # Целое в тексте («горизонт 3 недели») не считаем записью дробного значения 2,79
+        return False
     return abs(shown - value) <= 0.5 * 10 ** (-_decimals(token)) + 1e-9
 
 
