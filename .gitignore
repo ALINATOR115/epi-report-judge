@@ -18,3 +18,4 @@ venv/
 .vscode/
 .DS_Store
 runs_build.log
+codex_annotation/
