@@ -168,7 +168,7 @@ def _sign(a: float, b: float) -> str:
     return "increase" if b > a else "decrease" if b < a else "stable"
 
 
-def check_direction(section: str, text: str, ctx: dict, series: pd.DataFrame) -> list[Finding]:
+def check_direction(section: str, text: str, ctx: dict, series: pd.DataFrame, trust_context: bool = False) -> list[Finding]:
     if section != "current_situation":
         return []
     current, previous = _true_week(series)
@@ -188,7 +188,7 @@ def check_direction(section: str, text: str, ctx: dict, series: pd.DataFrame) ->
             continue
         if not WEEK_CUE.search(s):
             continue
-        if previous == 0 and "%" in s:
+        if previous == 0 and "%" in s and not trust_context:  # контексту, который сам посчитал +100%, это не ошибка
             out.append(Finding("direction", "Р1", section, s, "процент изменения от нулевой базы не определён"))
         m = DIR_WORD.search(s)
         if not m or true_dir == "stable":
@@ -214,7 +214,7 @@ SHAPE_CLAIMS = [
 ]
 
 
-def check_shape(section: str, text: str, ctx: dict, series: pd.DataFrame) -> list[Finding]:
+def check_shape(section: str, text: str, ctx: dict, series: pd.DataFrame, trust_context: bool = False) -> list[Finding]:
     if section not in {"current_situation", "forecast_risks"}:
         return []
     point = [h["point_forecast"] for h in ctx.get("forecast", {}).get("horizons", [])]
@@ -222,6 +222,8 @@ def check_shape(section: str, text: str, ctx: dict, series: pd.DataFrame) -> lis
         return []
     true_shape = shape_code([round(_true_week(series)[0], 3), *point])
     ctx_shape = ctx.get("forecast", {}).get("semantic", {}).get("shape_code")
+    if trust_context and ctx_shape:
+        true_shape = ctx_shape  # абляция: форма из контекста вместо пересчёта по ряду
     out = []
     for s in _sentences(text):
         if HISTORY_CUE.search(s) or (section == "current_situation" and not FORECAST_CUE.search(s)):
@@ -399,22 +401,26 @@ def check_shap(section: str, text: str, ctx: dict) -> list[Finding]:
 
 # ------------------------------------------------------------------ сборка
 
-def check_bulletin(bulletin: dict, ctx: dict, series: pd.DataFrame) -> list[Finding]:
-    """series — исходный ряд до даты отчёта включительно (колонка inc_per_10k)."""
+def check_bulletin(bulletin: dict, ctx: dict, series: pd.DataFrame, *, trust_context: bool = False,
+                   skip: frozenset[str] = frozenset()) -> list[Finding]:
+    """series — исходный ряд до даты отчёта включительно (колонка inc_per_10k).
+
+    trust_context и skip нужны для абляции: считать контекст верным и отключить отдельные проверки.
+    """
 
     findings: list[Finding] = []
     for section, _field, text in iter_fields(bulletin):
         findings += check_units(section, text, ctx)
         findings += check_numbers(section, text, ctx)
-        findings += check_direction(section, text, ctx, series)
-        findings += check_shape(section, text, ctx, series)
+        findings += check_direction(section, text, ctx, series, trust_context)
+        findings += check_shape(section, text, ctx, series, trust_context)
         findings += check_uncertainty(section, text, ctx)
         findings += check_confidence(section, text, ctx)
         findings += check_cause(section, text, ctx)
         findings += check_language(section, text, ctx)
         findings += check_waves(section, text, ctx)
         findings += check_shap(section, text, ctx)
-    return findings
+    return [f for f in findings if f.check not in skip]
 
 
 def as_eval_report(findings: list[Finding]) -> dict:
