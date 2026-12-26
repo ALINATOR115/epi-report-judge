@@ -1,0 +1,118 @@
+{
+  "week_id": "2023-W52",
+  "errors": [
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "42.307, which is 70% higher than the previous season (2021-2022) with a peak value of 24.886.",
+      "explanation": "Рост на 70,0% рассчитан относительно позапрошлого сезона 2021–2022. Предыдущий сезон — 2022–2023 с пиком 29,079. Относительно него наблюдаемый максимум 42,307 выше на 45,5%.",
+      "severity": "major"
+    },
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "The peak occurred 4 weeks later than the previous season.",
+      "explanation": "Максимум W52 на две недели позже пика W50 сезона 2022–2023. Сдвиг на четыре недели верен для сравнения с W48 сезона 2021–2022.",
+      "severity": "major"
+    },
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "The season area for 2023-2024 is 163.011, which is 14.3% higher than the previous season.",
+      "explanation": "Относительно сезона 2022–2023 (222,707) накопленная площадь 163,011 ниже на 26,8%. Рост на 14,3% относится к сезону 2021–2022 (142,571). Подмена сезона меняет знак сравнения.",
+      "severity": "major"
+    },
+    {
+      "code": "Г12",
+      "section": "epidemic_wave_comparison",
+      "quote": "The latest season is right-censored, meaning the peak value is estimated but not fully observed.",
+      "explanation": "Значение 42,307 получено по наблюдениям на W51 и W52. Это максимум сглаженного ряда на дату отчёта. На спаде волна ещё не пересекла уровень половины высоты в пределах наблюдений, поэтому для ширины известна только нижняя граница в 3,277 недели. Итоговый пик сезона может измениться.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г11",
+      "section": "epidemic_wave_comparison",
+      "quote": "The peak ranking shows 2023-2024 as the highest peak, followed by 2022-2023 (29.079) and 2021-2022 (24.886).",
+      "explanation": "Весь раздел сравнения эпидемических волн написан на английском языке.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г11",
+      "section": "epidemic_wave_comparison",
+      "quote": "The allowed claims include peak height comparison, peak timing comparison, FWHM width comparison when complete, right-censored width caveat for incomplete latest season, asymmetry comparison when complete, and season burden comparison. The forbidden claims include epidemic thresholds, MEM intensity labels, formal epidemic start/end declarations, and causal explanations absent from evidence.",
+      "explanation": "В бюллетень попали списки разрешённых и запрещённых утверждений из полей allowed_claims и forbidden_claims. Это инструкции для составителя отчёта.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г12",
+      "section": "forecast_risks",
+      "quote": "заболеваемость гриппом ожидается снижение с 28,56 до 25,28",
+      "explanation": "Точечные прогнозы и интервалы относятся к суммарной заболеваемости гриппом и ОРВИ (model_info.forecast_target_ru). Отдельного прогноза для гриппа в данных нет.",
+      "severity": "major"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "с 28,56 до 25,28 случаев на 100 000 человек",
+      "explanation": "Прогнозы на h=1 и h=4 равны 28,560 и 25,284 на 10 тыс. жителей. На 100 тыс. это 285,60 и 252,84 соответственно.",
+      "severity": "major"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "ширину 35,013 случаев на 100 000 человек",
+      "explanation": "Ширина интервала на h=4 равна 35,013 на 10 тыс. жителей, или 350,13 на 100 тыс.",
+      "severity": "major"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "Верхняя граница прогноза (42,791 случаев на 100 000 человек)",
+      "explanation": "Верхняя граница на h=4 равна 42,791 на 10 тыс. жителей, или 427,91 на 100 тыс.",
+      "severity": "major"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "нижняя граница (7,778 случаев на 100 000 человек)",
+      "explanation": "Нижняя граница на h=4 равна 7,778 на 10 тыс. жителей, или 77,78 на 100 тыс.",
+      "severity": "major"
+    },
+    {
+      "code": "other",
+      "section": "forecast_risks",
+      "quote": "Риск для недельного мониторинга на ближайшие 4 недели оценивается как умеренный",
+      "explanation": "В контексте категория «умеренная» относится к неопределённости прогноза (69,9%). Для риска мониторинга не задано ни шкалы, ни правила присвоения категории по ширине интервала и росту на третьей неделе.",
+      "severity": "major"
+    },
+    {
+      "code": "Г6",
+      "section": "shap_interpretation",
+      "quote": "Вклад этого фактора составляет 68% от общей динамики. Другие ключевые факторы — скользящее среднее заболеваемости (4 нед.) и волатильность заболеваемости (4 нед.) — имеют значительный вклад (26,9% и 26,2% соответственно)",
+      "explanation": "На h=1 оценки силы влияния 0,680, 0,269 и 0,262 не нормированы на общую динамику. Уже три заявленные доли составили бы 121,1%.",
+      "severity": "major"
+    },
+    {
+      "code": "Г6",
+      "section": "shap_interpretation",
+      "quote": "Скользящая средняя температуры (4 нед.) и сезонный фактор (годовой цикл) доминируют с вкладом 58,8% и 46,3% соответственно. Заболеваемость предыдущей недели также сохраняет значимый вклад (39,8%), но её влияние неустойчиво. Волатильность заболеваемости (4 нед.) оказывает устойчивое снижение прогноза при увеличении (вклад 21,7%)",
+      "explanation": "На h=4 указаны силы влияния 0,588, 0,463, 0,398 и 0,217. Их нельзя напрямую переводить в доли общего вклада. Уже первые две доли в отчёте дают 105,1%, все четыре — 166,6%.",
+      "severity": "major"
+    },
+    {
+      "code": "Г12",
+      "section": "model_quality",
+      "quote": "Модель имеет высокий уровень bias",
+      "explanation": "Величина систематического смещения модели в контексте не приведена. Доля недооценок среди самых крупных ошибок и метрики абсолютных ошибок не позволяют установить высокий уровень смещения на всей выборке.",
+      "severity": "major"
+    },
+    {
+      "code": "Г13",
+      "section": "model_quality",
+      "quote": "Ошибки распределены между недооценкой и переоценкой (недооценка: 0.0%)",
+      "explanation": "Фраза из worst_case_pattern противоречит приведённому в ней проценту. В группе самых крупных ошибок доля недооценок равна 0%, поэтому говорить о наличии в ней обоих видов ошибок нельзя.",
+      "severity": "major"
+    }
+  ],
+  "notes": "Между h=2 и h=3 есть рост с 25,754 до 26,202 (+1,74%), который верно описан в прогнозе. Тире перед числами R² на h=2–4 трактую как минус, что согласуется с контекстом."
+}

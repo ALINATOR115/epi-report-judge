@@ -1,6 +1,7 @@
-# Данные и сгенерированные артефакты: без разрешения лаборатории не публикуем
+# Сырые прогоны в репозиторий не кладём; датасет — в data/, таблицы результатов и разметка — в results/
 data/*
 !data/README.md
+!data/influenza_weather_spb_dataset.csv
 runs/
 paper_reports/
 *.pdf
@@ -19,3 +20,8 @@ venv/
 .DS_Store
 runs_build.log
 codex_annotation/
+
+# Служебные файлы прогонов
+*.log
+status.txt
+*.zip

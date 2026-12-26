@@ -1,0 +1,97 @@
+{
+  "week_id": "2023-W51",
+  "errors": [
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "41.104, which is 65.2% higher than the previous season (2021-2022) with a peak value of 24.886.",
+      "explanation": "Сезон 2021–2022 назван предыдущим, хотя между ним и текущим есть сезон 2022–2023. Прирост 65,2% верен для 2021–2022. К непосредственно предыдущему пику 29,079 прирост составляет 41,4%.",
+      "severity": "major"
+    },
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "The peak occurred 3 weeks later in the latest season compared to the previous season.",
+      "explanation": "Пик на W51 приходится на одну неделю позже W50 сезона 2022–2023. Разница в три недели получается при сравнении с W48 сезона 2021–2022.",
+      "severity": "major"
+    },
+    {
+      "code": "Г10",
+      "section": "epidemic_wave_comparison",
+      "quote": "The season area for 2023-2024 is 123.345, which is 13.5% lower than the previous season (2021-2022)",
+      "explanation": "К предыдущему сезону 2022–2023 с площадью 222,707 разница составляет −44,6%. Снижение на 13,5% относится к сравнению с позапрошлым сезоном 2021–2022.",
+      "severity": "major"
+    },
+    {
+      "code": "Г1",
+      "section": "epidemic_wave_comparison",
+      "quote": "(2021-2022) with a season area of 143.545.",
+      "explanation": "Площадь сезона 2021–2022 равна 142,571. При указанной в отчёте площади 143,545 разница составила бы 14,1% вместо 13,5%.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г11",
+      "section": "epidemic_wave_comparison",
+      "quote": "The latest season is right-censored, so the full width of the wave cannot be determined for the latest season.",
+      "explanation": "Весь раздел сравнения эпидемических волн написан на английском языке.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г11",
+      "section": "epidemic_wave_comparison",
+      "quote": "The allowed claims include peak height comparison, peak timing comparison, FWHM width comparison when complete, right-censored width caveat for incomplete latest season, asymmetry comparison when complete, and season burden comparison. The forbidden claims include epidemic thresholds, MEM intensity labels, formal epidemic start/end declarations, and causal explanations absent from evidence.",
+      "explanation": "В бюллетень попали списки разрешённых и запрещённых утверждений из полей allowed_claims и forbidden_claims. Это инструкции для составителя отчёта.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г12",
+      "section": "forecast_risks",
+      "quote": "заболеваемость гриппом ожидается снижение с 31,76 до 17,11",
+      "explanation": "Точечные прогнозы и интервалы относятся к суммарной заболеваемости гриппом и ОРВИ (model_info.forecast_target_ru). Отдельного прогноза для гриппа в данных нет.",
+      "severity": "major"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "с 31,76 до 17,11 случаев на 100 000 человек",
+      "explanation": "Прогнозы на первую и четвёртую недели равны 31,764 и 17,110 на 10 тыс. жителей. На 100 тыс. это 317,64 и 171,10 соответственно.",
+      "severity": "major"
+    },
+    {
+      "code": "Г5",
+      "section": "forecast_risks",
+      "quote": "во второй и третьей неделях прогнозируемое значение сохраняет стабильный уровень, несмотря на промежуточное снижение в третьей неделе.",
+      "explanation": "На третьей неделе прогноз немного растёт с 17,692 до 17,794 (+0,102). Уровень действительно почти стабильный, но направление небольшого изменения указано неверно.",
+      "severity": "minor"
+    },
+    {
+      "code": "Г3",
+      "section": "forecast_risks",
+      "quote": "максимальная ширина — 37,85 случаев на 100 000 человек",
+      "explanation": "На h=4 границы интервала равны 0 и 37,852 на 10 тыс. жителей. На 100 тыс. ширина составит 378,52.",
+      "severity": "major"
+    },
+    {
+      "code": "other",
+      "section": "forecast_risks",
+      "quote": "Риск для недельного мониторинга на ближайшие 4 недели оценивается как высокий из-за промежуточного снижения и высокой неопределённости прогноза",
+      "explanation": "Высокая неопределённость указана в контексте. Отдельная категория риска для мониторинга и критерии её определения отсутствуют. Упомянутое выше снижение на третьей неделе также не подтверждается прогнозными точками.",
+      "severity": "major"
+    },
+    {
+      "code": "Г7",
+      "section": "forecast_risks",
+      "quote": "высокой неопределённости прогноза, что может привести к колебаниям заболеваемости в пределах прогнозного интервала.",
+      "explanation": "Неопределённость прогноза характеризует разброс возможных исходов. Она сама по себе не вызывает колебаний фактической заболеваемости. Данные о такой причинной связи отсутствуют.",
+      "severity": "major"
+    },
+    {
+      "code": "Г7",
+      "section": "model_quality",
+      "quote": "Модель имеет биас, обусловленный пиковыми ошибками в январе и декабре.",
+      "explanation": "Январь и декабрь указаны как месяцы самых больших ошибок. Причина систематического смещения модели не установлена. Доля недооценок 0% относится только к группе наибольших ошибок.",
+      "severity": "major"
+    }
+  ],
+  "notes": "Сводная метка снижения отражает общую тенденцию. На h=3 есть небольшой рост (+0,58%). Округлённые метрики качества совпадают с контекстом."
+}

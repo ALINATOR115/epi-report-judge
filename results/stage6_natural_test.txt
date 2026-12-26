@@ -1,0 +1,58 @@
+Недель: 11; размеченных пар (раздел, семейство): 115
+                              evals         family  gold  found  tp  recall  precision
+                        eval_hybrid          cause     7      0   0    0.00        NaN
+                        eval_hybrid     confidence     4      0   0    0.00        NaN
+                        eval_hybrid  contradiction     3      0   0    0.00        NaN
+                        eval_hybrid      direction     1      1   1    1.00       1.00
+                        eval_hybrid interpretation    24      0   0    0.00        NaN
+                        eval_hybrid       language    10      7   7    0.70       1.00
+                        eval_hybrid        numbers    13      6   6    0.46       1.00
+                        eval_hybrid          other    11      0   0    0.00        NaN
+                        eval_hybrid           shap     9      0   0    0.00        NaN
+                        eval_hybrid          shape    14      7   7    0.50       1.00
+                        eval_hybrid    uncertainty     1      2   1    1.00       0.50
+                        eval_hybrid          units     7      6   6    0.86       1.00
+                        eval_hybrid          waves    11      4   4    0.36       1.00
+                        eval_hybrid          ВСЕГО   115     33  32    0.28       0.97
+            eval_section_gemma3_12b          cause     7     24   5    0.71       0.21
+            eval_section_gemma3_12b     confidence     4     24   0    0.00       0.00
+            eval_section_gemma3_12b  contradiction     3      0   0    0.00        NaN
+            eval_section_gemma3_12b      direction     1      0   0    0.00        NaN
+            eval_section_gemma3_12b interpretation    24      7   2    0.08       0.29
+            eval_section_gemma3_12b       language    10      0   0    0.00        NaN
+            eval_section_gemma3_12b        numbers    13      0   0    0.00        NaN
+            eval_section_gemma3_12b          other    11      0   0    0.00        NaN
+            eval_section_gemma3_12b           shap     9     13   8    0.89       0.62
+            eval_section_gemma3_12b          shape    14      0   0    0.00        NaN
+            eval_section_gemma3_12b    uncertainty     1      0   0    0.00        NaN
+            eval_section_gemma3_12b          units     7      0   0    0.00        NaN
+            eval_section_gemma3_12b          waves    11      0   0    0.00        NaN
+            eval_section_gemma3_12b          ВСЕГО   115     68  15    0.13       0.22
+eval_hybrid+eval_section_gemma3_12b          cause     7     24   5    0.71       0.21
+eval_hybrid+eval_section_gemma3_12b     confidence     4     24   0    0.00       0.00
+eval_hybrid+eval_section_gemma3_12b  contradiction     3      0   0    0.00        NaN
+eval_hybrid+eval_section_gemma3_12b      direction     1      1   1    1.00       1.00
+eval_hybrid+eval_section_gemma3_12b interpretation    24      7   2    0.08       0.29
+eval_hybrid+eval_section_gemma3_12b       language    10      7   7    0.70       1.00
+eval_hybrid+eval_section_gemma3_12b        numbers    13      6   6    0.46       1.00
+eval_hybrid+eval_section_gemma3_12b          other    11      0   0    0.00        NaN
+eval_hybrid+eval_section_gemma3_12b           shap     9     13   8    0.89       0.62
+eval_hybrid+eval_section_gemma3_12b          shape    14      7   7    0.50       1.00
+eval_hybrid+eval_section_gemma3_12b    uncertainty     1      2   1    1.00       0.50
+eval_hybrid+eval_section_gemma3_12b          units     7      6   6    0.86       1.00
+eval_hybrid+eval_section_gemma3_12b          waves    11      4   4    0.36       1.00
+eval_hybrid+eval_section_gemma3_12b          ВСЕГО   115    101  47    0.41       0.47
+              eval_judge_gemma3_27b          cause     7      0   0    0.00        NaN
+              eval_judge_gemma3_27b     confidence     4      0   0    0.00        NaN
+              eval_judge_gemma3_27b  contradiction     3      0   0    0.00        NaN
+              eval_judge_gemma3_27b      direction     1      1   0    0.00       0.00
+              eval_judge_gemma3_27b interpretation    24      1   1    0.04       1.00
+              eval_judge_gemma3_27b       language    10      2   2    0.20       1.00
+              eval_judge_gemma3_27b        numbers    13     21   7    0.54       0.33
+              eval_judge_gemma3_27b          other    11      0   0    0.00        NaN
+              eval_judge_gemma3_27b           shap     9      0   0    0.00        NaN
+              eval_judge_gemma3_27b          shape    14      2   1    0.07       0.50
+              eval_judge_gemma3_27b    uncertainty     1      0   0    0.00        NaN
+              eval_judge_gemma3_27b          units     7      2   2    0.29       1.00
+              eval_judge_gemma3_27b          waves    11      4   4    0.36       1.00
+              eval_judge_gemma3_27b          ВСЕГО   115     33  17    0.15       0.52
