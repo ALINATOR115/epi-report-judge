@@ -16,6 +16,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from epijudge.evals import load_eval
+from epijudge.split import weeks_of
+
 
 def issue_keys(report: dict, criterion: str, section: str) -> set[str]:
     return {
@@ -42,20 +45,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     parser.add_argument("--manifest", type=Path, default=Path("data/corruption_manifest.jsonl"))
-    parser.add_argument("--evals", nargs="+", required=True, help="Имена папок с оценками, например eval_gemma3_12b.")
+    parser.add_argument("--evals", nargs="+", required=True,
+                        help="Папки с оценками, например eval_gemma3_12b; «a+b» — объединение находок.")
+    parser.add_argument("--weeks", default="all", help="all, dev или test.")
     parser.add_argument("--out", type=Path, default=Path("data/stage4_detection.csv"))
     args = parser.parse_args()
 
+    allowed = weeks_of(args.weeks)
     records = []
     for line in args.manifest.read_text(encoding="utf-8").splitlines():
         m = json.loads(line)
+        if allowed is not None and m["week_id"] not in allowed:
+            continue
         bdir = args.runs / m["week_id"] / f"bulletin_{m['generator']}"
         for ev in args.evals:
-            clean_path, copy_path = bdir / ev / "clean.json", bdir / ev / f"{m['error_type']}.json"
-            if not (clean_path.exists() and copy_path.exists()):
+            clean, copy = load_eval(bdir, ev, "clean"), load_eval(bdir, ev, m["error_type"])
+            if clean is None or copy is None:
                 continue
-            clean = json.loads(clean_path.read_text(encoding="utf-8"))
-            copy = json.loads(copy_path.read_text(encoding="utf-8"))
             for row in compare(clean, copy, m["section"]):
                 records.append({"evals": ev, "week_id": m["week_id"], "error_type": m["error_type"], "section": m["section"], **row})
 
