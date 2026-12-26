@@ -45,6 +45,11 @@ FAMILY = {"Г1": "numbers", "Г2": "numbers", "Г3": "units", "Г4": "direction"
           "Р2": "shape", "Г6": "shap", "Г7": "cause", "Г8": "confidence", "Г9": "uncertainty", "Г10": "waves",
           "Г11": "language", "Г12": "interpretation", "Г13": "contradiction", "other": "other"}
 SEMANTIC_CODES = ["Г6", "Г7", "Г8", "Г12", "Г13"]
+# пробный прогон: модели вносят в список и верные утверждения («значения совпадают», «это верно»),
+# поэтому после объяснения модель сама выносит вердикт, и в зачёт идёт только «ошибка»
+VERDICTS = ["ошибка", "не ошибка"]
+VERDICT_RULE = ("\n\nПосле объяснения поставь вердикт: «ошибка», если утверждение действительно расходится с данными, "
+                "или «не ошибка», если при проверке оно оказалось верным. Одну цитату указывай один раз, с одним кодом.")
 
 SECTION_SYSTEM = """Ты эпидемиолог-аналитик и проверяешь один раздел еженедельного отчёта о заболеваемости гриппом и ОРВИ в Санкт-Петербурге. Отчёт написала языковая модель по данным, которые даны ниже в JSON.
 
@@ -58,14 +63,15 @@ SECTION_SYSTEM = """Ты эпидемиолог-аналитик и провер
 Числа, единицы измерения, направление изменения, форму прогноза, уровень неопределённости и сравнение волн НЕ проверяй — это делают другие средства.
 
 Для каждой ошибки дай точную цитату из раздела (дословно, её должно быть можно найти поиском), код и короткое объяснение со ссылкой на данные. Если ошибок нет, верни пустой список. Не выдумывай ошибки: пересказ своими словами без искажения смысла — не ошибка."""
+SECTION_SYSTEM += VERDICT_RULE
 
 SECTION_FORMAT = {
     "type": "object",
     "properties": {"errors": {"type": "array", "items": {
         "type": "object",
         "properties": {"code": {"type": "string", "enum": SEMANTIC_CODES}, "quote": {"type": "string"},
-                       "explanation": {"type": "string"}},
-        "required": ["code", "quote", "explanation"]}}},
+                       "explanation": {"type": "string"}, "verdict": {"type": "string", "enum": VERDICTS}},
+        "required": ["code", "quote", "explanation", "verdict"]}}},
     "required": ["errors"],
 }
 JUDGE_FORMAT = {
@@ -74,8 +80,9 @@ JUDGE_FORMAT = {
         "type": "object",
         "properties": {"code": {"type": "string", "enum": list(FAMILY)}, "section": {"type": "string", "enum": list(SECTION_TITLES)},
                        "quote": {"type": "string"}, "explanation": {"type": "string"},
-                       "severity": {"type": "string", "enum": ["major", "minor"]}},
-        "required": ["code", "section", "quote", "explanation"]}}},
+                       "severity": {"type": "string", "enum": ["major", "minor"]},
+                       "verdict": {"type": "string", "enum": VERDICTS}},
+        "required": ["code", "section", "quote", "explanation", "verdict"]}}},
     "required": ["errors"],
 }
 
@@ -116,6 +123,18 @@ def _parse(content: str) -> list[dict]:
     return [e for e in errors if isinstance(e, dict)]
 
 
+def _confirmed(errors: list[dict]) -> list[dict]:
+    """Только вердикт «ошибка», одна находка на цитату."""
+
+    seen, out = set(), []
+    for e in errors:
+        key = (e.get("section"), norm(e.get("quote", "")))
+        if e.get("verdict") == "ошибка" and key not in seen:
+            seen.add(key)
+            out.append(e)
+    return out
+
+
 def _grounded(errors: list[dict], text: str) -> list[dict]:
     hay = norm(text)
     return [e for e in errors if len(norm(e.get("quote", ""))) >= 8 and norm(e["quote"]) in hay]
@@ -131,7 +150,7 @@ def review_section(llm, section: str, text: str, ctx: dict, timeout: int = 600) 
                                     f"Раздел «{SECTION_TITLES.get(section, section)}»:\n{text}"},
     ]
     raw = _parse(str(llm.chat(messages, temperature=0.0, max_tokens=1500, format=SECTION_FORMAT, timeout=timeout)["content"]))
-    raw = [e for e in raw if e.get("code") in SEMANTIC_CODES]
+    raw = _confirmed([e for e in raw if e.get("code") in SEMANTIC_CODES])
     kept = _grounded(raw, text)
     return [{**e, "section": section} for e in kept], len(raw) - len(kept)
 
@@ -139,13 +158,13 @@ def review_section(llm, section: str, text: str, ctx: dict, timeout: int = 600) 
 def judge_report(llm, report_md: str, ctx: dict, series_csv: str, timeout: int = 900) -> tuple[list[dict], int]:
     instructions = (ROOT / "docs" / "codex_annotation_instructions.md").read_text(encoding="utf-8")
     messages = [
-        {"role": "system", "content": instructions + "\n\nФайлы переданы ниже текстом. Ответь одним JSON-объектом "
-                                                     "{\"errors\": [...]} в формате из инструкции, без week_id и notes."},
+        {"role": "system", "content": instructions + VERDICT_RULE + "\n\nФайлы переданы ниже текстом. Ответь одним "
+                                                     "JSON-объектом {\"errors\": [...]} в формате из инструкции, без week_id и notes."},
         {"role": "user", "content": f"report.md:\n{report_md}\n\ncontext.json:\n{json.dumps(compact(ctx), ensure_ascii=False)}"
                                     f"\n\nseries.csv:\n{series_csv}"},
     ]
     raw = _parse(str(llm.chat(messages, temperature=0.0, max_tokens=6000, format=JUDGE_FORMAT, timeout=timeout)["content"]))
-    raw = [e for e in raw if e.get("code") in FAMILY and e.get("section") in SECTION_TITLES]
+    raw = _confirmed([e for e in raw if e.get("code") in FAMILY and e.get("section") in SECTION_TITLES])
     kept = _grounded(raw, report_md)
     return kept, len(raw) - len(kept)
 
