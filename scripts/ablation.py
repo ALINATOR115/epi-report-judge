@@ -33,6 +33,7 @@ def main() -> None:
     p.add_argument("--annotations", type=Path, default=Path("data/annotations"))
     p.add_argument("--dataset", type=Path, default=ROOT / "data" / "influenza_weather_spb_dataset.csv")
     p.add_argument("--weeks", default="test")
+    p.add_argument("--out", type=Path, default=None, help="Сохранить таблицу в CSV.")
     args = p.parse_args()
 
     allowed = weeks_of(args.weeks)
@@ -70,8 +71,11 @@ def main() -> None:
         rows.append({"вариант": name, "копии: поймано": f"{caught}/{len(manifest)}",
                      "разметка: полнота": tp / len(gold), "разметка: точность": tp / len(found) if found else float("nan"),
                      "находок в чистых": len(found)})
+    table = pd.DataFrame(rows)
     print(f"Недели: {args.weeks} ({len(weeks)}), размеченных пар в семействах правил: {len(gold)}")
-    print(pd.DataFrame(rows).to_string(index=False, float_format=lambda x: f"{x:.2f}"))
+    print(table.to_string(index=False, float_format=lambda x: f"{x:.2f}"))
+    if args.out:
+        table.to_csv(args.out, index=False)
 
 
 if __name__ == "__main__":
